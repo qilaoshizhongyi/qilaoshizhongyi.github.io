@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>戚老师的中医课堂</title>
+  <style>    .warning-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .warning-card {
+      padding: 18px;
+      border-radius: 14px;
+      background: #fff8f6;
+      border: 1px solid #f1c8c1;
+    }
+
+    .warning-card h3 {
+      margin-top: 0;
+      color: #8d352a;
+    }
+
+    .warning-card ul,
+    .checklist ul {
+      margin: 8px 0 0;
+      padding-left: 1.3em;
+    }
+
+    .warning-card li {
+      margin: 5px 0;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .tool-panel {
+      padding: 20px;
+      background: #fff;
+      border: 1px solid #e0ebe4;
+      border-radius: 14px;
+    }
+
+    .tool-panel h3 {
+      margin-top: 0;
+    }
+
+    .tool-panel p {
+      color: var(--muted);
+      font-size: .93rem;
+    }
+
+    .checklist {
+      margin: 15px 0;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px dashed #d9e5dd;
+      cursor: pointer;
+    }
+
+    .check-item:last-child {
+      border-bottom: 0;
+    }
+
+    .check-item input {
+      flex: 0 0 auto;
+      width: 18px;
+      height: 18px;
+      margin-top: 5px;
+      accent-color: var(--green);
+    }
+
+    .check-item span {
+      line-height: 1.65;
+    }
+
+    .progress-text {
+      color: var(--green-deep);
+      font-size: .9rem;
+      font-weight: bold;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .search-row input {
+      flex: 1;
+    }
+
+    .knowledge-result {
+      min-height: 76px;
+      padding: 14px;
+      color: var(--muted);
+      background: #f7faf7;
+      border-radius: 10px;
+      font-size: .93rem;
+    }
+
+    .knowledge-result strong {
+      color: var(--green-deep);
+    }
+
+    .resource-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .resource-link {
+      display: block;
+      padding: 12px 14px;
+      color: var(--green-deep);
+      text-decoration: none;
+      background: var(--green-light);
+      border: 1px solid #cfe1d5;
+      border-radius: 9px;
+    }
+
+    .resource-link:hover {
+      color: #fff;
+      background: var(--green);
+    }
+
+    .medicine-note {
+      width: 100%;
+      min-height: 120px;
+      padding: 12px;
+      border: 1px solid #cbd9d0;
+      border-radius: 9px;
+      resize: vertical;
+      font: inherit;
+      line-height: 1.7;
+    }
+
+    .small-tip {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 680px) {
+      .search-row {
+        flex-direction: column;
+      }
+    }
+
+    :root {
+      --green: #1f5c46;
+      --green-deep: #123b2c;
+      --green-light: #eaf4ee;
+      --gold: #c99b45;
+      --cream: #fffaf0;
+      --ink: #28332e;
+      --muted: #66736b;
+      --danger-bg: #fff1ef;
+      --danger-border: #e88c7f;
+      --card-shadow: 0 10px 30px rgba(31, 92, 70, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(201, 155, 69, .14), transparent 24rem),
+        radial-gradient(circle at 90% 10%, rgba(31, 92, 70, .10), transparent 26rem),
+        var(--cream);
+      line-height: 1.85;
+    }
+
+    a { color: inherit; }
+
+    .hero {
+      padding: 76px 20px 58px;
+      color: white;
+      text-align: center;
+      background:
+        linear-gradient(135deg, rgba(18, 59, 44, .93), rgba(31, 92, 70, .88)),
+        url("https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=1800&q=80") center/cover;
+    }
+
+    .seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 66px;
+      height: 66px;
+      border: 1px solid rgba(255,255,255,.65);
+      border-radius: 50%;
+      margin-bottom: 14px;
+      font-size: 28px;
+      color: #ffe5a9;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      letter-spacing: .12em;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 14px auto 0;
+      color: rgba(255,255,255,.88);
+      font-size: 1.05rem;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+      overflow-x: auto;
+      background: rgba(255, 250, 240, .94);
+      border-bottom: 1px solid rgba(31, 92, 70, .12);
+      backdrop-filter: blur(12px);
+    }
+
+    nav a {
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--green-deep);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: .92rem;
+    }
+
+    nav a:hover {
+      background: var(--green-light);
+    }
+
+    main {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 38px 0 70px;
+    }
+
+    section {
+      margin: 24px 0;
+      padding: 30px;
+      background: rgba(255,255,255,.76);
+      border: 1px solid rgba(31, 92, 70, .10);
+      border-radius: 18px;
+      box-shadow: var(--card-shadow);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: var(--green-deep);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+    }
+
+    h2::before {
+      content: "✦";
+      margin-right: 10px;
+      color: var(--gold);
+    }
+
+    h3 {
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+
+    .notice {
+      padding: 16px 18px;
+      color: #7d3328;
+      background: var(--danger-bg);
+      border-left: 5px solid var(--danger-border);
+      border-radius: 10px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .card {
+      padding: 19px;
+      background: #fff;
+      border: 1px solid #e6eee9;
+      border-radius: 14px;
+    }
+
+    .card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 9px;
+      padding: 3px 10px;
+      color: var(--green-deep);
+      background: #eaf4ee;
+      border-radius: 99px;
+      font-size: .78rem;
+    }
+
+    .case-card {
+      border-top: 4px solid var(--gold);
+    }
+
+    .case-card strong {
+      color: var(--green-deep);
+    }
+
+    .neijing-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    button, .primary-link {
+      border: 0;
+      cursor: pointer;
+      padding: 10px 15px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: .94rem;
+      transition: .2s ease;
+    }
+
+    .primary-btn {
+      color: white;
+      background: var(--green);
+    }
+
+    .primary-btn:hover {
+      background: var(--green-deep);
+      transform: translateY(-1px);
+    }
+
+    .outline-btn {
+      color: var(--green-deep);
+      background: white;
+      border: 1px solid #b9d2c3;
+    }
+
+    .outline-btn:hover {
+      background: var(--green-light);
+    }
+
+    .chapter-group {
+      margin-top: 20px;
+    }
+
+    .chapter-group h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chapter-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+      gap: 9px;
+    }
+
+    .chapter-btn {
+      width: 100%;
+      min-height: 46px;
+      color: var(--green-deep);
+      background: #fffdf8;
+      border: 1px solid #d9e6dc;
+      text-align: left;
+      font-size: .87rem;
+    }
+
+    .chapter-btn:hover {
+      color: white;
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .links-form {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr auto;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    input {
+      min-width: 0;
+      padding: 11px 12px;
+      border: 1px solid #cbd9d0;
+      border-radius: 9px;
+      outline: none;
+      font: inherit;
+    }
+
+    input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(31, 92, 70, .12);
+    }
+
+    .custom-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .saved-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 14px;
+      color: white;
+      text-decoration: none;
+      background: var(--green);
+      border-radius: 10px;
+    }
+
+    .saved-link:hover { background: var(--green-deep); }
+
+    .remove-link {
+      flex: 0 0 auto;
+      color: #9e3427;
+      background: #fff;
+      border: 1px solid #f1c7c2;
+      padding: 4px 8px;
+      font-size: .78rem;
+    }
+
+    footer {
+      padding: 25px 18px 42px;
+      color: #dce8e0;
+      background: var(--green-deep);
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    footer p {
+      max-width: 850px;
+      margin: 7px auto;
+    }
+
+    @media (max-width: 680px) {
+      section { padding: 22px 17px; }
+      .links-form { grid-template-columns: 1fr; }
+      .chapter-list { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hero">
+    <div class="seal">岐</div>
+    <h1>戚老师的中医课堂</h1>
+    <p>读经典 · 重辨证 · 守规范 · 倡导中西医协作的健康教育平台</p>
+  </header>
+
+  <nav>
+    <a href="#ginger-tea">姜寒茶</a>
+    <a href="#tcm">认识中医</a>
+    <a href="#serious-disease">重大疾病科普</a>
+    <a href="#neijing">黄帝内经</a>
+    <a href="#my-links">我的链接</a>
+  </nav>
+
+  <main>
+    <section id="ginger-tea">
+      <h2>姜寒茶：饮用建议与注意事项</h2>
+      <p>
+        姜茶常被用于日常饮食调理。在中医理论中，生姜味辛、性微温，常用于“解表散寒、温中止呕、化痰止咳”等相关辨证思路。
+        日常饮用应结合个人体质、季节、症状及医生建议，不宜将其视为治疗疾病的替代方案。
+      </p>
+
+      <div class="grid">
+        <article class="card">
+          <span class="tag">日常饮食</span>
+          <h3>温暖口感</h3>
+          <p>热姜茶能够提供温热饮品体验，适合天气寒冷时作为普通饮品适量饮用。</p>
+        </article>
+
+        <article class="card">
+          <span class="tag">传统应用</span>
+          <h3>胃部不适时的饮食选择</h3>
+          <p>部分人在轻微胃部不适、受凉后食欲不佳时会选择姜类饮食调理；持续或严重症状应及时就医。</p>
+        </article>
+
+        <article class="card">
+          <span class="tag">生活方式</span>
+          <h3>配合规律作息</h3>
+          <p>饮食调养更应建立在均衡膳食、适量运动、充足睡眠和规范就医的基础上。</p>
+        </article>
+
+        <article class="card">
+          <span class="tag">饮用提醒</span>
+          <h3>并非人人适合</h3>
+          <p>反酸、胃灼热明显者，或正在使用抗凝、降糖等药物者，应先咨询医生或药师，避免自行长期大量饮用。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tcm">
+      <h2>中医的价值：整体观与辨证思维</h2>
+      <p>
+        中医是中国传统医学体系的重要组成部分，强调“整体观念”和“辨证论治”。在现代医疗场景中，
+        中医药可在合格医生指导下用于部分症状管理、康复调养和生活方式指导，并应与现代医学检查、诊断和治疗协调进行。
+      </p>
+
+      <div class="grid">
+        <article class="card">
+          <h3>因人制宜</h3>
+          <p>同一症状可能对应不同的体质、病程和诱因。专业诊疗强调望闻问切与现代检查资料的综合判断。</p>
+        </article>
+
+        <article class="card">
+          <h3>未病先防</h3>
+          <p>重视起居、情志、饮食、运动等健康生活方式，帮助建立长期健康管理意识。</p>
+        </article>
+
+        <article class="card">
+          <h3>康复与症状管理</h3>
+          <p>在专业团队评估下，可围绕睡眠、食欲、疲乏、情绪、疼痛等问题开展辅助性调护。</p>
+        </article>
+
+        <article class="card">
+          <h3>规范诊疗</h3>
+          <p>中药、针灸、推拿等均有适应证与禁忌证，应由具备合法资质的专业人员实施。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="serious-disease">
+      <h2>癌症与重大疾病：科学就医与协作照护</h2>
+
+      <div class="notice">
+        <strong>重要提示：</strong>
+        癌症、心脑血管疾病、肾病、自身免疫病等重大疾病必须在正规医疗机构进行诊断与规范治疗。
+        目前没有可靠证据支持以中医药替代手术、放疗、化疗、靶向治疗、免疫治疗或其他必要的标准治疗。
+        任何“包治癌症”“祖传秘方治愈晚期癌症”等宣传均应高度警惕。
+      </div>
+
+      <p style="margin-top:18px;">
+        以下内容为健康教育中的“协作照护案例讨论”，用于说明中医药可能参与的支持性服务方向，
+        <strong>不代表疗效承诺，不构成诊疗建议，更不能替代个体化治疗方案。</strong>
+      </p>
+
+      <div class="grid">
+        <article class="card case-card">
+          <span class="tag">案例讨论一</span>
+          <h3>肿瘤治疗期间的食欲与乏力管理</h3>
+          <p>
+            某患者在肿瘤专科接受规范治疗期间出现食欲下降、疲劳等问题。经肿瘤科与中医科共同评估后，
+            以营养支持、症状监测、生活调护及个体化中医辅助方案进行管理。重点是持续评估体重、血象、
+            肝肾功能和治疗不良反应。
+          </p>
+        </article>
+
+        <article class="card case-card">
+          <span class="tag">案例讨论二</span>
+          <h3>术后康复期的综合支持</h3>
+          <p>
+            某术后患者在外科随访基础上，针对睡眠、焦虑、饮食和活动耐量等问题接受康复指导。
+            中医调护的目标为改善生活质量和康复体验；若出现发热、伤口异常、疼痛加重等情况，应优先联系手术团队。
+          </p>
+        </article>
+
+        <article class="card case-card">
+          <span class="tag">案例讨论三</span>
+          <h3>慢性病的长期风险管理</h3>
+          <p>
+            对高血压、糖尿病等慢性病患者，重点仍是规范服药、定期复查和风险控制。
+            在医生指导下，可结合饮食、运动、睡眠、情绪管理及中医生活方式建议，不可自行停用西药或轻信偏方。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="neijing">
+      <h2>《黄帝内经》经典阅读</h2>
+      <p>
+        《黄帝内经》包括《素问》和《灵枢》两部分，是中医学理论的重要经典。
+        下方按钮可按篇章检索公开文本。古籍内容具有历史与理论价值，阅读时应结合现代医学知识和专业教师讲解，
+        不应直接据此进行自我诊断、开方或停药。
+      </p>
+
+      <div class="neijing-tools">
+        <button class="primary-btn" onclick="openWikisource('黄帝內經')">打开《黄帝内经》公开文本</button>
+        <button class="outline-btn" onclick="toggleChapters('suwen-list')">显示 / 隐藏《素问》81篇</button>
+        <button class="outline-btn" onclick="toggleChapters('lingshu-list')">显示 / 隐藏《灵枢》81篇</button>
+      </div>
+
+      <div class="chapter-group">
+        <h3>《黄帝内经·素问》八十一篇</h3>
+        <div class="chapter-list" id="suwen-list"></div>
+      </div>
+
+      <div class="chapter-group">
+        <h3>《黄帝内经·灵枢》八十一篇</h3>
+        <div class="chapter-list" id="lingshu-list"></div>
+      </div>
+    </section>
+
+    <section id="my-links">
+      <h2>我的课程与跳转链接</h2>
+      <p>
+        在下面填写按钮名称和网址，即可生成自己的课程入口。链接会保存在当前浏览器中；
+        更换浏览器或清除浏览器数据后需要重新添加。
+      </p>
+
+      <div class="links-form">
+        <input id="linkName" type="text" placeholder="例如：戚老师视频号" />
+        <input id="linkUrl" type="url" placeholder="例如：https://example.com" />
+        <button class="primary-btn" onclick="addCustomLink()">添加链接</button>
+      </div>
+
+      <div class="custom-links" id="customLinks"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>戚老师的中医课堂</strong></p>
+    <p>本网站内容用于健康教育和传统医学文化学习，不构成医疗诊断、处方或治疗建议。</p>
+    <p>如有持续不适、急症症状或重大疾病风险，请及时前往正规医疗机构就诊。</p>
+  </footer>
+
+  <script>
+    // 生成《素问》《灵枢》各 81 个章节按钮
+    function createChapters(bookName, targetId) {
+      const container = document.getElementById(targetId);
+
+      for (let i = 1; i <= 81; i++) {
+        const button = document.createElement("button");
+        button.className = "chapter-btn";
+        button.textContent = `《${bookName}》第 ${i} 篇`;
+        button.title = `点击检索《黄帝内经·${bookName}》第${i}篇公开文本`;
+
+        button.onclick = () => {
+          openWikisource(`黃帝內經 ${bookName} 第${i}篇`);
+        };
+
+        container.appendChild(button);
+      }
+    }
+
+    // 使用维基文库检索公开古籍文本
+    function openWikisource(keyword) {
+      const url = "https://zh.wikisource.org/w/index.php?search=" + encodeURIComponent(keyword);
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function toggleChapters(id) {
+      const el = document.getElementById(id);
+      el.style.display = el.style.display === "none" ? "grid" : "none";
+    }
+
+    createChapters("素问", "suwen-list");
+    createChapters("灵枢", "lingshu-list");
+
+    // 自定义链接功能：保存到浏览器 localStorage
+    function getSavedLinks() {
+      return JSON.parse(localStorage.getItem("qiTeacherLinks") || "[]");
+    }
+
+    function saveLinks(links) {
+      localStorage.setItem("qiTeacherLinks", JSON.stringify(links));
+    }
+
+    function renderCustomLinks() {
+      const box = document.getElementById("customLinks");
+      const links = getSavedLinks();
+
+      box.innerHTML = "";
+
+      if (links.length === 0) {
+        box.innerHTML = "<p style='color:#66736b;'>暂时还没有添加链接。</p>";
+        return;
+      }
+
+      links.forEach((item, index) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "saved-link";
+
+        const link = document.createElement("a");
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = item.name;
+        link.style.textDecoration = "none";
+        link.style.flex = "1";
+
+        const removeBtn = document.createElement("button");
+        removeBtn.className = "remove-link";
+        removeBtn.textContent = "删除";
+        removeBtn.onclick = () => {
+          const updatedLinks = getSavedLinks();
+          updatedLinks.splice(index, 1);
+          saveLinks(updatedLinks);
+          renderCustomLinks();
+        };
+
+        wrapper.appendChild(link);
+        wrapper.appendChild(removeBtn);
+        box.appendChild(wrapper);
+      });
+    }
+
+    function addCustomLink() {
+      const nameInput = document.getElementById("linkName");
+      const urlInput = document.getElementById("linkUrl");
+
+      const name = nameInput.value.trim();
+      let url = urlInput.value.trim();
+
+      if (!name || !url) {
+        alert("请先填写链接名称和网址。");
+        return;
+      }
+
+      if (!/^https?:\/\//i.test(url)) {
+        url = "https://" + url;
+      }
+
+      try {
+        new URL(url);
+      } catch (error) {
+        alert("请输入正确的网址，例如：https://example.com");
+        return;
+      }
+
+      const links = getSavedLinks();
+      links.push({ name, url });
+      saveLinks(links);
+
+      nameInput.value = "";
+      urlInput.value = "";
+      renderCustomLinks();
+    }
+
+    renderCustomLinks();
+  </script>
+</body>
+</html>
+<a href="#safety">安全就医</a>
+<a href="#tools">健康工具</a>
+<nav>
+  <a href="#ginger-tea">姜寒茶</a>
+  <a href="#tcm">认识中医</a>
+  <a href="#serious-disease">重大疾病科普</a>
+  <a href="#safety">安全就医</a>
+  <a href="#neijing">黄帝内经</a>
+  <a href="#tools">健康工具</a>
+  <a href="#my-links">我的链接</a>
+</nav>联系方式 13403296885
+已在GitHub开源，无病毒可自查                                                                                                     2026.7.30开源
+
+
+
